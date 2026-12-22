@@ -28,6 +28,7 @@ import { SmartRecommender } from './components/SmartRecommender';
 import { BusinessImpact } from './components/BusinessImpact';
 import { Footer } from './components/Footer';
 import { FirstVisitSpotlightV2 } from './components/v2/FirstVisitSpotlightV2';
+import { FloatingCLogo } from './components/FloatingCLogo';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
@@ -224,6 +225,9 @@ export default function App() {
         setSelectedCampus={setSelectedCampus}
         activeTab={activeTab}
       />
+
+      {/* Floating Interactive C Logo */}
+      <FloatingCLogo />
 
     </div>
   );
