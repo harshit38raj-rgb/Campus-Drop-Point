@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.food-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffedd5;
+}
+
+.food-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal chip rows */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus-visible ring across buttons & links */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+}
+
+/* Chai-themed Micro-Interactions (Tasks 4) */
+@keyframes chaiSteamRise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-14px) scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes freshlyPouredFill {
+  0% {
+    background-size: 0% 100%;
+  }
+  100% {
+    background-size: 100% 100%;
+  }
+}
+
+.animate-chai-steam {
+  animation: chaiSteamRise 0.6s ease-out forwards;
+}
+
+.freshly-poured-chip {
+  background: linear-gradient(90deg, rgba(234, 88, 12, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%);
+  animation: freshlyPouredFill 0.4s ease-out forwards;
+}
+
+.chai-card-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .chai-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -6px rgba(120, 53, 15, 0.18), 0 4px 12px -2px rgba(120, 53, 15, 0.1);
+  }
+}
+
+.chai-node-glow {
+  transition: all 0.25s ease;
+}
+@media (hover: hover) {
+  .chai-node-glow:hover {
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.35), 0 6px 16px rgba(120, 53, 15, 0.15);
+    border-color: #c2410c !important;
+  }
+}
+
+
+/* Honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .food-skeleton-shimmer::after {
+    animation: none;
+  }
+}
